@@ -6,7 +6,7 @@ import "aos/dist/aos.css";
 function Navbar() {
   const [navActive, setNavActive] = useState(false);
 
-  const toggleNav = () => setNavActive(!navActive);
+  const toggleNav = () => setNavActive((prev) => !prev);
   const closeMenu = () => setNavActive(false);
 
   useEffect(() => {
@@ -17,54 +17,78 @@ function Navbar() {
     });
   }, []);
 
+  // Close mobile menu when resizing up to desktop
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 768) {
-          setNavActive(false);
-      }
+      if (window.innerWidth > 1200) setNavActive(false);
     };
-
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (window.innerWidth <= 1200) closeMenu();
-  }, []);
+    document.body.style.overflow = navActive ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [navActive]);
 
   return (
-    <nav className={`navbar ${navActive ? "active" : ""}`} data-aos="fade-down">
-      <div data-aos="fade-right">
+    <nav className="navbar" data-aos="fade-down">
+      <div className="navbar__left" data-aos="fade-right">
         <img src="./img/programming.png" alt="Logo" width="70" height="70" />
       </div>
 
-      {/* FIX: Added href="#" for accessibility */}
-      <a
-        href="#"
+      {/* Hamburger */}
+      <button
+        type="button"
         className={`nav__hamburger ${navActive ? "active" : ""}`}
         onClick={(e) => {
-          e.preventDefault();
+          e.stopPropagation();
           toggleNav();
         }}
+        aria-label={navActive ? "Close menu" : "Open menu"}
+        aria-expanded={navActive}
+        aria-controls="primary-navigation"
         data-aos="fade-left"
       >
         <span className="nav__hamburger__line"></span>
         <span className="nav__hamburger__line"></span>
         <span className="nav__hamburger__line"></span>
-      </a>
+      </button>
 
+      {/* ✅ Backdrop (ONLY ONE) */}
+      {navActive && (
+        <div
+          className="navbar__backdrop active"
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* ✅ Menu (ONLY ONE) */}
       <div
+        id="primary-navigation"
         className={`navbar--items ${navActive ? "active" : ""}`}
-        data-aos="fade-down"
+        onClick={(e) => e.stopPropagation()} // clicking inside menu should NOT close it
       >
+        <div className="navbar__menu-header">
+          <button
+          className="navbar__close"
+          onClick={closeMenu}
+          aria-label="Close menu">
+            X
+          </button>
+        </div>
         <ul>
           <li>
             <Link
               onClick={closeMenu}
               activeClass="navbar--active-content"
-              spy={true}
-              smooth={true}
-              offset={-70}
+              spy
+              smooth
+              offset={-80}
               duration={500}
               to="heroSection"
               className="navbar--content"
@@ -77,9 +101,9 @@ function Navbar() {
             <Link
               onClick={closeMenu}
               activeClass="navbar--active-content"
-              spy={true}
-              smooth={true}
-              offset={-70}
+              spy
+              smooth
+              offset={-80}
               duration={500}
               to="AboutMe"
               className="navbar--content"
@@ -92,9 +116,9 @@ function Navbar() {
             <Link
               onClick={closeMenu}
               activeClass="navbar--active-content"
-              spy={true}
-              smooth={true}
-              offset={-70}
+              spy
+              smooth
+              offset={-80}
               duration={500}
               to="MyPortfolio"
               className="navbar--content"
@@ -107,9 +131,9 @@ function Navbar() {
             <Link
               onClick={closeMenu}
               activeClass="navbar--active-content"
-              spy={true}
-              smooth={true}
-              offset={-70}
+              spy
+              smooth
+              offset={-80}
               duration={500}
               to="mySkills"
               className="navbar--content"
@@ -122,9 +146,9 @@ function Navbar() {
             <Link
               onClick={closeMenu}
               activeClass="navbar--active-content"
-              spy={true}
-              smooth={true}
-              offset={-70}
+              spy
+              smooth
+              offset={-80}
               duration={500}
               to="testimonial"
               className="navbar--content"
@@ -132,22 +156,35 @@ function Navbar() {
               Qualifications
             </Link>
           </li>
+           {/* Mobile-only CTA inside menu */}
+          <li className="navbar__mobile-cta">
+            <Link
+              onClick={closeMenu}
+              spy
+              smooth
+              offset={-80}
+              duration={500}
+              to="Contact"
+              className="btn btn-outline-primary"
+            >
+              Contact Me
+            </Link>
+          </li>
         </ul>
       </div>
-        
+
+      {/* Desktop CTA */}
       <Link
         onClick={closeMenu}
-        activeClass="navbar--active-content"
-        spy={true}
-        smooth={true}
-        offset={-70}
+        spy
+        smooth
+        offset={-80}
         duration={500}
-        to="Contact"
-        className="btn btn-outline-primary"
-      >
-        Contact Me
+        to="Contact" 
+      >       
       </Link>
-      
+
+     
     </nav>
   );
 }

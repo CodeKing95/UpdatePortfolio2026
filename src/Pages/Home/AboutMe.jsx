@@ -40,15 +40,7 @@ export default function AboutMe() {
             data-aos="fade-up"
             data-aos-delay="400"
           >
-           <li>I build responsive web applications using React, TypeScript, JavaScript, and PHP, with a strong focus on clean user interfaces and reliable backend performance.</li>
-          </p>
-
-           <p
-            className="hero--section-description"
-            data-aos="fade-up"
-            data-aos-delay="400"
-          >  
-           <li>With a background in IT support, a BSc in IT, and a coding bootcamp, I discovered my passion for coding and turning ideas into meaningful software — and I haven't looked back since.</li>
+           <li>I build responsive, production-ready web applications using React, TypeScript, JavaScript, and PHP, focusing on clean user interfaces and dependable backend architecture.</li>
           </p>
 
             <p
@@ -56,7 +48,31 @@ export default function AboutMe() {
             data-aos="fade-up"
             data-aos-delay="400"
           >
-          <li>I enjoy solving real-world problems through code and continuously improving my skills to build better software. Let's get connected and build something amazing together 😊</li>
+           <li>I enjoy writing maintainable code, improving performance, and creating software that people actually enjoy using.</li>
+          </p>
+
+           <p
+            className="hero--section-description"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >  
+           <li>My path into development started in IT support and evolved through a BSc in IT and an intensive coding bootcamp, where I discovered a passion for turning complex problems into practical solutions.</li>
+          </p>
+
+            <p
+            className="hero--section-description"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >  
+           <li>Since then, I've been continuously sharpening my skills and building real-world projects that bridge frontend nice and neat with backend reliability.</li>
+          </p>
+
+            <p
+            className="hero--section-description"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+          <li>I'm always open to collaboration and new challenges - let's build something amazing together.😊</li>
           </p>
 
 
