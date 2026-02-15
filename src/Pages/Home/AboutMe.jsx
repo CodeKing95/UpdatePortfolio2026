@@ -1,10 +1,6 @@
 export default function AboutMe() {
   return (
-    <section
-      id="AboutMe"
-      className="about--section"
-      data-aos="fade-up"
-    >
+    <section id="AboutMe" className="about--section" data-aos="fade-up">
       <div
         className="about--section--img"
         data-aos="fade-right"
@@ -18,16 +14,22 @@ export default function AboutMe() {
         data-aos="fade-left"
         data-aos-delay="200"
       >
-        <div className="hero--section--content">
-          <h2
-            className="skills-section--heading"
-            data-aos="zoom-in"
-            data-aos-delay="300"
-          >
-            ABOUT ME
-          </h2>
+        <div className="about--card">
+          <div className="hero--section--content">
+            <h2
+              className="skills-section--heading"
+              data-aos="zoom-in"
+              data-aos-delay="300"
+            >
+              ABOUT ME
+            </h2>
 
-           <p
+            <div
+              className="hero--section-description"
+              data-aos="fade-up"
+              data-aos-delay="400"
+            >
+               <p
             className="hero--section-description"
             data-aos="fade-up"
             data-aos-delay="400"
@@ -40,7 +42,7 @@ export default function AboutMe() {
             data-aos="fade-up"
             data-aos-delay="400"
           >
-           <li>I build responsive, production-ready web applications using React, TypeScript, JavaScript, and PHP, focusing on clean user interfaces and dependable backend architecture.</li>
+           <li>I build responsive, production-ready web applications using React, TypeScript, JavaScript, and PHP, with a focus on clean user interfaces and dependable backend architecture.</li>
           </p>
 
             <p
@@ -48,7 +50,7 @@ export default function AboutMe() {
             data-aos="fade-up"
             data-aos-delay="400"
           >
-           <li>I enjoy writing maintainable code, improving performance, and creating software that people actually enjoy using.</li>
+           <li>I enjoy writing maintainable code, improving performance, and solving complex problems with practical solutions that users genuinely enjoy.</li>
           </p>
 
            <p
@@ -56,26 +58,19 @@ export default function AboutMe() {
             data-aos="fade-up"
             data-aos-delay="400"
           >  
-           <li>My path into development started in IT support and evolved through a BSc in IT and an intensive coding bootcamp, where I discovered a passion for turning complex problems into practical solutions.</li>
+           <li>My path into development began in IT support and evolved through a BSc in IT and an intensive coding bootcamp, where I developed a strong foundation in modern software engineering. Since then, I’ve been continuously refining my skills through real-world projects that connect thoughtful frontend design with reliable backend systems.</li>
           </p>
-
-            <p
-            className="hero--section-description"
-            data-aos="fade-up"
-            data-aos-delay="400"
-          >  
-           <li>Since then, I've been continuously sharpening my skills and building real-world projects that bridge frontend nice and neat with backend reliability.</li>
-          </p>
-
             <p
             className="hero--section-description"
             data-aos="fade-up"
             data-aos-delay="400"
           >
-          <li>I'm always open to collaboration and new challenges - let's build something amazing together.😊</li>
+          <li>I'm always open to collaboration and new challenges.</li>
           </p>
 
-
+            
+            </div>
+          </div>
         </div>
       </div>
     </section>

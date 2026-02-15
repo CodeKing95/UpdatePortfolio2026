@@ -30,7 +30,7 @@
       "id": "1",
       "src": "./img/ecom.jpg",
       "title": "E-Commerce",
-      "description": "This is a modern e-commerce application project built using React & Typescript. It demonstrate best practices in frontend development, componnent-based architecture, and state management.<br/><br/><strong>Tech Used:</strong> JavaScript, REACT JS & TypeScript.",
+      "description": "This is a modern e-commerce application project built using React & Typescript. It demonstrate best practices in frontend development, componnent-based architecture, and state management.<br/><br/><strong>Tech Used:</strong> JavaScript, REACT JS, TypeScript & Supabase.",
       "link": "https://ecommercetechstack.netlify.app/",
       "github": "https://github.com/CodeKing95/EcommerceUpdate"
     },
@@ -88,7 +88,7 @@
       "heading": "Middlesex University",
       "description": "Bachelor of Science Information Technology",
       "author_name": "Final Grade",
-      "author_designation": "Upper Second Class Honors (2.1)"
+      "author_designation": "Upper Second Class Honors (2:1)"
     },
     {
       "id": 3,
